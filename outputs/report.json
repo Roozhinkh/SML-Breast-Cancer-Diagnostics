@@ -1,0 +1,46 @@
+{
+  "task": "classification",
+  "data_path": "data/breast_cancer_wisconsin_diag.csv",
+  "target": "diagnosis",
+  "cv": 3,
+  "test_size": 0.2,
+  "random_state": 42,
+  "models": "log_reg,rf",
+  "results": {
+    "leaderboard": [
+      {
+        "model": "log_reg",
+        "best_params": {
+          "model__C": 1.0,
+          "model__penalty": "l2",
+          "model__solver": "lbfgs"
+        },
+        "test_metrics": {
+          "accuracy": 0.9736842105263158,
+          "f1_macro": 0.9715828832571666,
+          "roc_auc": 0.9953703703703703,
+          "average_precision": 0.9931011971184138,
+          "youden_j_threshold": 0.5633013093389729
+        },
+        "cv_best_score": 0.9955557754034209
+      },
+      {
+        "model": "rf",
+        "best_params": {
+          "model__max_depth": null,
+          "model__min_samples_split": 2,
+          "model__n_estimators": 200
+        },
+        "test_metrics": {
+          "accuracy": 0.9649122807017544,
+          "f1_macro": 0.9614864864864865,
+          "roc_auc": 0.996031746031746,
+          "average_precision": 0.993841475984333,
+          "youden_j_threshold": 0.255
+        },
+        "cv_best_score": 0.9884882161544212
+      }
+    ],
+    "best_model_path": "outputs/best_model.joblib"
+  }
+}
